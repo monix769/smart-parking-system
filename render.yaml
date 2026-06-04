@@ -1,0 +1,22 @@
+# Render service definition (optional)
+# You can also create the service through the Render dashboard and set env vars there.
+services:
+  - type: web
+    name: smart-parking-system
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 4"
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: DATABASE_HOST
+        value: ""
+      - key: DATABASE_USER
+        value: ""
+      - key: DATABASE_PASSWORD
+        value: ""
+      - key: DATABASE_NAME
+        value: ""
+*** End Patch
